@@ -45,13 +45,14 @@ public class MPKMod implements ModInitializer {
         ClientPlayConnectionEvents.JOIN.register(eventHandler::onServerConnect);
         ClientPlayConnectionEvents.DISCONNECT.register(eventHandler::onServerDisconnect);
 
-        DataCustomPayload.registerServerboundPayload();
+        // TODO: Temporary disabled due to Fabric API changes (something broke)
+        /*DataCustomPayload.registerServerboundPayload();
         ClientPlayNetworking.registerGlobalReceiver(DataCustomPayload.registerClientboundPayload(), ((payload, context) -> {
             MPKPacket packet = MPKPacket.handle(API.PACKET_LISTENER_CLIENT, payload.data(), null);
             if (packet != null) {
                 API.Events.onPluginMessage(packet);
             }
-        }));
+        }));*/
 
 
         if (!FabricLoader.getInstance().isModLoaded("viafabricplus")) return;
