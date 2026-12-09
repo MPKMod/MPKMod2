@@ -1,6 +1,6 @@
-package io.github.kurrycat.mpkmod.compatibility.fabric_26_3.mixin;
+package io.github.kurrycat.mpkmod.compatibility.fabric_26_4.mixin;
 
-import io.github.kurrycat.mpkmod.compatibility.fabric_26_3.MPKMod;
+import io.github.kurrycat.mpkmod.compatibility.fabric_26_4.MPKMod;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.input.KeyEvent;
 import org.spongepowered.asm.mixin.Mixin;

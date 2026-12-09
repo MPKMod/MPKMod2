@@ -1,17 +1,16 @@
-package io.github.kurrycat.mpkmod.compatibility.fabric_26_3;
+package io.github.kurrycat.mpkmod.compatibility.fabric_26_4;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.kurrycat.mpkmod.compatibility.API;
 import io.github.kurrycat.mpkmod.compatibility.MCClasses.Player;
-import io.github.kurrycat.mpkmod.compatibility.fabric_26_3.mixin.KeyMappingAccessor;
+import io.github.kurrycat.mpkmod.compatibility.fabric_26_4.mixin.KeyMappingAccessor;
 import io.github.kurrycat.mpkmod.ticks.ButtonMS;
 import io.github.kurrycat.mpkmod.ticks.ButtonMSList;
 import io.github.kurrycat.mpkmod.util.BoundingBox3D;
 import io.github.kurrycat.mpkmod.util.Mouse;
 import io.github.kurrycat.mpkmod.util.Vector3D;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -37,7 +36,7 @@ public class EventHandler {
         Options options = Minecraft.getInstance().options;
         long eventNanos = Util.getNanos();
 
-        InputConstants.Key inputKey = InputConstants.getKey(new KeyEvent(input.key(), input.keycode(), input.modifiers()));
+        InputConstants.Key inputKey = InputConstants.getKey(new KeyEvent(input.key(), input.keycode(), input.modifiers(), false));
 
         int[] keys = {
                 ((KeyMappingAccessor) options.keyUp).getKey().getValue(),
@@ -112,7 +111,7 @@ public class EventHandler {
         }
     }
 
-    public void onInGameOverlayRender(GuiGraphicsExtractor drawContext, DeltaTracker renderTickCounter) {
+    public void onInGameOverlayRender(GuiGraphicsExtractor drawContext) {
         drawContext.pose().pushMatrix();
         API.<FunctionCompatibility>getFunctionHolder().drawContext = drawContext;
         API.Events.onRenderOverlay();
