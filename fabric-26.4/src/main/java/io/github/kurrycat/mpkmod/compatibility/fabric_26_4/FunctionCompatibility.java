@@ -355,8 +355,7 @@ public class FunctionCompatibility implements FunctionHolder,
     }
 
     public void sendPacket(MPKPacket packet) {
-        // TODO: Temporary disabled due to Fabric API changes (something broke)
-        //ClientPlayNetworking.send(new DataCustomPayload(packet.getData()));
+        ClientPlayNetworking.send(new DataCustomPayload(packet.getData()));
     }
 
     public ArrayList<Integer> getPressedButtons() {
