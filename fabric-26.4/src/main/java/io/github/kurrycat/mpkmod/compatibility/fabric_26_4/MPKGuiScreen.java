@@ -1,4 +1,4 @@
-package io.github.kurrycat.mpkmod.compatibility.fabric_26_3;
+package io.github.kurrycat.mpkmod.compatibility.fabric_26_4;
 
 import io.github.kurrycat.mpkmod.compatibility.API;
 import io.github.kurrycat.mpkmod.compatibility.MCClasses.Profiler;
@@ -32,12 +32,12 @@ public class MPKGuiScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float delta) {
+    public void extractBackground(GuiGraphicsExtractor drawContext) {
         drawContext.pose().pushMatrix();
         API.<FunctionCompatibility>getFunctionHolder().drawContext = drawContext;
         Profiler.startSection(eventReceiver.getID() == null ? "mpk_gui" : eventReceiver.getID());
         try {
-            eventReceiver.drawScreen(new Vector2D(mouseX, mouseY), delta);
+            eventReceiver.drawScreen(new Vector2D(drawContext.mouseX(), drawContext.mouseY()), drawContext.deltaTracker().getGameTimeDeltaTicks());
         } catch (Exception e) {
             API.LOGGER.warn("Error in drawScreen with id: " + eventReceiver.getID(), e);
         }

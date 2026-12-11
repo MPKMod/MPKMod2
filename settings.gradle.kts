@@ -31,5 +31,5 @@ if (System.getenv("JITPACK") == null) {
     include("forge-1.8.9")
     include("ornithe-1.8.9")
     include("forge-1.12.2")
-    include("fabric-26.3")
+    include("fabric-26.4")
 }

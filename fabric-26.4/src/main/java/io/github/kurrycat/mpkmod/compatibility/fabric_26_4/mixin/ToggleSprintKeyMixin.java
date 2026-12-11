@@ -1,4 +1,4 @@
-package io.github.kurrycat.mpkmod.compatibility.fabric_26_3.mixin;
+package io.github.kurrycat.mpkmod.compatibility.fabric_26_4.mixin;
 
 import io.github.kurrycat.mpkmod.compatibility.MCClasses.Minecraft;
 import net.minecraft.client.KeyMapping;
