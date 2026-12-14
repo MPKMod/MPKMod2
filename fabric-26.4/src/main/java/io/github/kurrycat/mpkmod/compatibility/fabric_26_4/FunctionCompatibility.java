@@ -1,11 +1,10 @@
-package io.github.kurrycat.mpkmod.compatibility.fabric_26_3;
+package io.github.kurrycat.mpkmod.compatibility.fabric_26_4;
 
 import com.mojang.blaze3d.platform.TextInputManager;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import io.github.kurrycat.mpkmod.compatibility.MCClasses.*;
-import io.github.kurrycat.mpkmod.compatibility.fabric_26_3.mixin.KeyMappingAccessor;
-import io.github.kurrycat.mpkmod.compatibility.fabric_26_3.network.DataCustomPayload;
+import io.github.kurrycat.mpkmod.compatibility.fabric_26_4.mixin.KeyMappingAccessor;
+import io.github.kurrycat.mpkmod.compatibility.fabric_26_4.network.DataCustomPayload;
 import io.github.kurrycat.mpkmod.gui.MPKGuiScreen;
 import io.github.kurrycat.mpkmod.util.BoundingBox3D;
 import io.github.kurrycat.mpkmod.util.Debug;
@@ -16,12 +15,12 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -31,7 +30,6 @@ import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -57,7 +55,7 @@ public class FunctionCompatibility implements FunctionHolder,
     public GuiGraphicsExtractor drawContext = null;
 
     public void playButtonSound() {
-        net.minecraft.client.Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        net.minecraft.client.Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
     }
 
     public ArrayList<BoundingBox3D> getCollisionBoundingBoxes(Vector3D blockPosVector) {
@@ -265,7 +263,7 @@ public class FunctionCompatibility implements FunctionHolder,
         net.minecraft.client.Minecraft.getInstance().gui.setScreen(
                 screen == null
                         ? null
-                        : new io.github.kurrycat.mpkmod.compatibility.fabric_26_3.MPKGuiScreen(screen));
+                        : new io.github.kurrycat.mpkmod.compatibility.fabric_26_4.MPKGuiScreen(screen));
     }
 
     public String getCurrentGuiScreen() {
@@ -273,8 +271,8 @@ public class FunctionCompatibility implements FunctionHolder,
 
         if (curr == null)
             return null;
-        else if (curr instanceof io.github.kurrycat.mpkmod.compatibility.fabric_26_3.MPKGuiScreen) {
-            String id = ((io.github.kurrycat.mpkmod.compatibility.fabric_26_3.MPKGuiScreen) curr).eventReceiver.getID();
+        else if (curr instanceof io.github.kurrycat.mpkmod.compatibility.fabric_26_4.MPKGuiScreen) {
+            String id = ((io.github.kurrycat.mpkmod.compatibility.fabric_26_4.MPKGuiScreen) curr).eventReceiver.getID();
             if (id == null)
                 id = "unknown";
 
@@ -311,10 +309,10 @@ public class FunctionCompatibility implements FunctionHolder,
         }
         if (pitch != null) {
             player.setXRot(relPitch ? (player.getXRot() + pitch) : pitch);
-            player.setXRot(Mth.clamp(player.getXRot(), -90.0F, 90.0F));
+            player.setXRot(Math.clamp(player.getXRot(), -90.0F, 90.0F));
 
             player.xRotO += player.getXRot() - prevPitch;
-            player.xRotO = Mth.clamp(player.xRotO, -90.0F, 90.0F);
+            player.xRotO = Math.clamp(player.xRotO, -90.0F, 90.0F);
         }
 
         if (player.getVehicle() != null) {
@@ -431,8 +429,8 @@ public class FunctionCompatibility implements FunctionHolder,
         }
 
         @Override
-        public RenderPipeline pipeline() {
-            return RenderPipelines.GUI;
+        public GuiPipeline pipeline() {
+            return GuiPipeline.DEFAULT;
         }
 
         @Override
