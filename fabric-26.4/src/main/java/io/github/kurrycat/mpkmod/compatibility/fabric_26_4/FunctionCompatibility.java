@@ -139,7 +139,7 @@ public class FunctionCompatibility implements FunctionHolder,
                 bb.maxZ()
         );
 
-        Gizmos.cuboid(shape, GizmoStyle.fill(ARGB.color(0.7f, color.getRGB())));
+        Gizmos.cuboid(shape, GizmoStyle.fill(color.getRGB()));
     }
 
 
